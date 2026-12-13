@@ -24,7 +24,7 @@ Range support so seeking works.
 
 ## Features
 
-- **Accounts & auth** — invite-only sign-up (pattern from animeMarwan):
+- **Accounts & auth** — invite-only sign-up:
   scrypt-hashed passwords, cookie sessions in SQLite, a seeded admin, login
   rate limiting, and an in-app admin panel (invite / disable / delete members)
 - **Account settings** — change your display name and password in-app
@@ -227,9 +227,10 @@ npm install
 npm start          # http://localhost:3000
 ```
 
-First run seeds an admin account — in dev that's
-`marwansummakieh97@gmail.com` / `changeme` (override with `ADMIN_EMAIL` /
-`ADMIN_PASSWORD`, see `.env.example`). Sign in, open the account menu (top
+First run seeds an admin account from `ADMIN_EMAIL` / `ADMIN_PASSWORD`
+(see `.env.example`). Outside production these fall back to a built-in dev
+email and the password `changeme`; production refuses to start without real
+values. Sign in, open the account menu (top
 right) → **Manage users** to invite people; each invite is a one-time link
 where the person sets their own password. There is no open registration.
 
@@ -239,10 +240,22 @@ user's playlists / liked songs / history / saved albums / followed artists).
 ## Tests
 
 ```bash
-npm test          # node:test suite for the SQLite layer (no network needed)
+npm test          # node:test suites in tests/ (no network needed)
 ```
 
 CI runs the same suite on every push (`.github/workflows/ci.yml`).
+
+## Project layout
+
+| Path | What it holds |
+| --- | --- |
+| `server.js` | Express server and API routes |
+| `lib/` | YouTube Music client (`ytmusic.js`), SQLite layer (`db.js`), jams, recommendations, lossless sources, UPnP output, auth helpers |
+| `public/` | Web client and PWA: `index.html`, `app.js`, `styles.css`, `manifest.webmanifest`, `sw.js` |
+| `android/` | Kotlin / Jetpack Compose Android app with Media3 and Android Auto |
+| `scripts/import-takeout.js` | Importer for a Google Takeout export |
+| `tests/` | `node:test` suites |
+| `design/mobile-redesign/` | Static HTML mock-ups for the mobile layout |
 
 ## Docker
 
