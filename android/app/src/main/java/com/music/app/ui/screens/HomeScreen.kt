@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
 
-package com.marusic.app.ui.screens
+package com.music.app.ui.screens
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -56,23 +56,23 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
-import com.marusic.app.R
-import com.marusic.app.appContainer
-import com.marusic.app.data.AlbumRef
-import com.marusic.app.data.Song
-import com.marusic.app.playback.MediaIds
-import com.marusic.app.ui.Artwork
-import com.marusic.app.ui.AvatarButton
-import com.marusic.app.ui.ContentCard
-import com.marusic.app.ui.Load
-import com.marusic.app.ui.MediaKind
-import com.marusic.app.ui.OutlinePill
-import com.marusic.app.ui.PlayerConnection
-import com.marusic.app.ui.ShortcutTile
-import com.marusic.app.ui.WebSectionTitle
-import com.marusic.app.ui.openAlbum
-import com.marusic.app.ui.rememberLoad
-import com.marusic.app.ui.theme.Web
+import com.music.app.R
+import com.music.app.appContainer
+import com.music.app.data.AlbumRef
+import com.music.app.data.Song
+import com.music.app.playback.MediaIds
+import com.music.app.ui.Artwork
+import com.music.app.ui.AvatarButton
+import com.music.app.ui.ContentCard
+import com.music.app.ui.Load
+import com.music.app.ui.MediaKind
+import com.music.app.ui.OutlinePill
+import com.music.app.ui.PlayerConnection
+import com.music.app.ui.ShortcutTile
+import com.music.app.ui.WebSectionTitle
+import com.music.app.ui.openAlbum
+import com.music.app.ui.rememberLoad
+import com.music.app.ui.theme.Web
 import kotlinx.coroutines.launch
 import java.util.Calendar
 
@@ -130,7 +130,7 @@ fun HomeScreen(pc: PlayerConnection, nav: NavHostController) {
             ) {
                 Image(painterResource(R.drawable.ic_brand_record), null, Modifier.size(28.dp))
                 Text(
-                    "Marusic",
+                    "Music",
                     fontSize = 19.sp,
                     fontWeight = FontWeight.ExtraBold,
                     letterSpacing = (-0.4).sp,

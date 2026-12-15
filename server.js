@@ -128,7 +128,10 @@ bootstrap();
 // ---------------------------------------------------------------------------
 const loginLimiter = makeRateLimiter({ windowMs: 15 * 60 * 1000, max: 10 });
 
-// lets the Android app validate a server URL before asking for credentials
+// lets the Android app validate a server URL before asking for credentials.
+// "marusic" is a compatibility id, not the app's name: installed Android apps
+// and the console client from before the rename to Music refuse any server
+// that does not answer exactly this, so it must not change.
 app.get("/api/health", (_req, res) => res.json({ ok: true, app: "marusic" }));
 
 app.post("/api/login", loginLimiter, (req, res) => {
@@ -1091,8 +1094,8 @@ app.get("/api/playlists/:id/export", requireAuth, (req, res) => {
   const p = db.getPlaylist(req.user.id, Number(req.params.id));
   if (!p) return res.status(404).json({ error: "playlist not found" });
   const fname = p.name.replace(/[/\\?%*:|"<>]/g, "_").slice(0, 80) || "playlist";
-  res.setHeader("Content-Disposition", `attachment; filename="${fname}.marusic.json"`);
-  res.json({ app: "marusic", name: p.name, exportedAt: new Date().toISOString(), songs: p.songs });
+  res.setHeader("Content-Disposition", `attachment; filename="${fname}.music.json"`);
+  res.json({ app: "music", name: p.name, exportedAt: new Date().toISOString(), songs: p.songs });
 });
 
 app.post("/api/playlists/import", requireAuth, (req, res) => {
@@ -1335,7 +1338,7 @@ process.on("uncaughtException", (err) => {
 });
 
 app.listen(config.port, () => {
-  console.log(`Marusic running at http://localhost:${config.port}`);
+  console.log(`Music running at http://localhost:${config.port}`);
   // The Docker layer that installs yt-dlp is cached, so a freshly built
   // image can still carry a months-old extractor — and a stale extractor
   // hands back URLs YouTube then refuses. Say which one is aboard.

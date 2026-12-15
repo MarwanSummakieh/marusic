@@ -2,7 +2,7 @@
 # Tests live in ci.yml; this workflow only packages.
 #
 # Android release signing is optional — configure two repo secrets to enable:
-#   ANDROID_KEYSTORE_BASE64    base64 of android/keystore/marusic-release.keystore
+#   ANDROID_KEYSTORE_BASE64    base64 of the release keystore (android/keystore/)
 #   ANDROID_KEYSTORE_PASSWORD  the store/key password from android/keystore.properties
 # Without them the job still uploads an installable debug APK.
 name: Build
@@ -14,8 +14,13 @@ on:
   workflow_dispatch:
 
 jobs:
-  # Publishes ghcr.io/marwansummakieh/marusic, which is what docker-compose.yml
-  # pulls. A NAS never builds this itself: it has no toolchain, and emulating an
+  # Publishes ghcr.io/marwansummakieh/music, which is what docker-compose.yml
+  # pulls, and the same tags under the pre-rename name
+  # ghcr.io/marwansummakieh/marusic, which NAS installs set up before the
+  # rename still pull. Drop that second name once none of them are left.
+  # The names are spelled out rather than taken from github.repository so a
+  # repo rename cannot silently move the image.
+  # A NAS never builds this itself: it has no toolchain, and emulating an
   # arm64 npm install on a two-core Celeron is not a thing anyone should wait for.
   server-image:
     runs-on: ubuntu-latest
@@ -38,13 +43,15 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
       # Two moving tags and the pinnable ones:
       #   latest        the newest v* release   — what compose defaults to
-      #   1.4.2 / 1.4   that release, pinned    — MARUSIC_TAG=1.4 in .env
+      #   1.4.2 / 1.4   that release, pinned    — MUSIC_TAG=1.4 in .env
       #   edge, main    the tip of main         — for trying a fix before a tag
       - name: Image metadata
         id: meta
         uses: docker/metadata-action@v5
         with:
-          images: ghcr.io/${{ github.repository }}
+          images: |
+            ghcr.io/marwansummakieh/music
+            ghcr.io/marwansummakieh/marusic
           tags: |
             type=semver,pattern={{version}}
             type=semver,pattern={{major}}.{{minor}}
@@ -106,9 +113,11 @@ jobs:
             exit 0
           fi
           mkdir -p keystore
-          printf '%s' "$KEYSTORE_B64" | base64 -d > keystore/marusic-release.keystore
+          printf '%s' "$KEYSTORE_B64" | base64 -d > keystore/music-release.keystore
+          # The alias is the one inside the existing keystore (created before
+          # the rename to Music). It must match it, or signing fails.
           {
-            echo "storeFile=keystore/marusic-release.keystore"
+            echo "storeFile=keystore/music-release.keystore"
             echo "storePassword=$KEYSTORE_PASSWORD"
             echo "keyAlias=marusic"
             echo "keyPassword=$KEYSTORE_PASSWORD"
@@ -117,11 +126,11 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: marusic-debug-apk
+          name: music-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
 
       - uses: actions/upload-artifact@v4
         if: hashFiles('android/app/build/outputs/apk/release/app-release.apk') != ''
         with:
-          name: marusic-release-apk
+          name: music-release-apk
           path: android/app/build/outputs/apk/release/app-release.apk

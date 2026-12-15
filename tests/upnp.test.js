@@ -76,7 +76,7 @@ test("didl builds escaped DIDL-Lite with metadata and the stream url", () => {
 
 test("didl tolerates sparse songs", () => {
   const xml = didl({ id: "x" }, "http://h/s");
-  assert.ok(xml.includes("<dc:title>Marusic</dc:title>"));
+  assert.ok(xml.includes("<dc:title>Music</dc:title>"));
   assert.ok(!xml.includes("albumArtURI"));
   assert.ok(!xml.includes("duration="));
 });

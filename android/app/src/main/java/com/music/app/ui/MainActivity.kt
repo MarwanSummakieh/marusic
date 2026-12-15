@@ -1,4 +1,4 @@
-package com.marusic.app.ui
+package com.music.app.ui
 
 import android.Manifest
 import android.content.pm.PackageManager
@@ -38,22 +38,22 @@ import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import com.marusic.app.appContainer
-import com.marusic.app.ui.screens.AlbumScreen
-import com.marusic.app.ui.screens.ArtistScreen
-import com.marusic.app.ui.screens.DiscoverScreen
-import com.marusic.app.ui.screens.HomeScreen
-import com.marusic.app.ui.screens.JamScreen
-import com.marusic.app.ui.screens.LibraryScreen
-import com.marusic.app.ui.screens.LikedSongsScreen
-import com.marusic.app.ui.screens.LoginScreen
-import com.marusic.app.ui.screens.NowPlayingScreen
-import com.marusic.app.ui.screens.PlaylistScreen
-import com.marusic.app.ui.screens.ProfileScreen
-import com.marusic.app.ui.screens.PublicPlaylistScreen
-import com.marusic.app.ui.screens.SearchScreen
-import com.marusic.app.ui.screens.SharedPlaylistScreen
-import com.marusic.app.ui.theme.MarusicTheme
+import com.music.app.appContainer
+import com.music.app.ui.screens.AlbumScreen
+import com.music.app.ui.screens.ArtistScreen
+import com.music.app.ui.screens.DiscoverScreen
+import com.music.app.ui.screens.HomeScreen
+import com.music.app.ui.screens.JamScreen
+import com.music.app.ui.screens.LibraryScreen
+import com.music.app.ui.screens.LikedSongsScreen
+import com.music.app.ui.screens.LoginScreen
+import com.music.app.ui.screens.NowPlayingScreen
+import com.music.app.ui.screens.PlaylistScreen
+import com.music.app.ui.screens.ProfileScreen
+import com.music.app.ui.screens.PublicPlaylistScreen
+import com.music.app.ui.screens.SearchScreen
+import com.music.app.ui.screens.SharedPlaylistScreen
+import com.music.app.ui.theme.MusicTheme
 
 class MainActivity : ComponentActivity() {
 
@@ -74,7 +74,7 @@ class MainActivity : ComponentActivity() {
         }
 
         setContent {
-            MarusicTheme {
+            MusicTheme {
                 AppRoot(playerConnection)
             }
         }

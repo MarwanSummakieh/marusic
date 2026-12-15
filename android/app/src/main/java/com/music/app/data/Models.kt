@@ -1,8 +1,8 @@
-package com.marusic.app.data
+package com.music.app.data
 
 import kotlinx.serialization.Serializable
 
-// Shapes mirror the marusic server's JSON (server.js / lib/db.js / lib/jam.js).
+// Shapes mirror the Music server's JSON (server.js / lib/db.js / lib/jam.js).
 // Every field except ids gets a default so partial snapshots parse; unknown
 // fields are ignored globally in ApiClient's Json config.
 
@@ -174,7 +174,7 @@ data class SharedPlaylist(
     val songs: List<Song> = emptyList(),
 )
 
-/** Shape of a `.marusic.json` export (also what import accepts). */
+/** Shape of a `.music.json` export (also what import accepts, as are older `.marusic.json` files). */
 @Serializable
 data class PlaylistExport(
     val app: String = "",

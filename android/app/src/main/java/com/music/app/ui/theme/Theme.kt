@@ -1,4 +1,4 @@
-package com.marusic.app.ui.theme
+package com.music.app.ui.theme
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
@@ -45,6 +45,6 @@ private val Colors = darkColorScheme(
 )
 
 @Composable
-fun MarusicTheme(content: @Composable () -> Unit) {
+fun MusicTheme(content: @Composable () -> Unit) {
     MaterialTheme(colorScheme = Colors, content = content)
 }

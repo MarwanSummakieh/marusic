@@ -1,4 +1,4 @@
-package com.marusic.app.playback
+package com.music.app.playback
 
 import android.app.PendingIntent
 import android.content.Intent
@@ -19,10 +19,10 @@ import androidx.media3.session.MediaSession
 import com.google.common.collect.ImmutableList
 import com.google.common.util.concurrent.Futures
 import com.google.common.util.concurrent.ListenableFuture
-import com.marusic.app.AppContainer
-import com.marusic.app.appContainer
-import com.marusic.app.data.Song
-import com.marusic.app.ui.MainActivity
+import com.music.app.AppContainer
+import com.music.app.appContainer
+import com.music.app.data.Song
+import com.music.app.ui.MainActivity
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -56,7 +56,7 @@ class PlaybackService : MediaLibraryService() {
         tree = MediaTree(container)
 
         val httpFactory = DefaultHttpDataSource.Factory()
-            .setUserAgent("marusic-android")
+            .setUserAgent("music-android")
             .setConnectTimeoutMs(15_000)
             .setReadTimeoutMs(60_000)
             .setAllowCrossProtocolRedirects(true)

@@ -1,4 +1,4 @@
-package com.marusic.app.data
+package com.music.app.data
 
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

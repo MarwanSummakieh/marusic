@@ -2,13 +2,13 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "marusic",
+      "name": "music",
       "runtimeExecutable": "node",
       "runtimeArgs": ["--experimental-sqlite", "server.js"],
       "port": 3000
     },
     {
-      "name": "marusic-3100",
+      "name": "music-3100",
       "runtimeExecutable": "cmd",
       "runtimeArgs": ["/c", "set PORT=3100&& node --experimental-sqlite server.js"],
       "port": 3100

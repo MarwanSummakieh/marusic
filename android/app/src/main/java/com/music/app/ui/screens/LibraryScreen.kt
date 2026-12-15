@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
 
-package com.marusic.app.ui.screens
+package com.music.app.ui.screens
 
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -61,17 +61,17 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
-import com.marusic.app.appContainer
-import com.marusic.app.data.PlaylistExport
-import com.marusic.app.ui.Artwork
-import com.marusic.app.ui.PlayerConnection
-import com.marusic.app.ui.SolidPill
-import com.marusic.app.ui.WebChip
-import com.marusic.app.ui.theme.Web
-import com.marusic.app.ui.openAlbum
-import com.marusic.app.ui.openArtist
-import com.marusic.app.ui.openPlaylist
-import com.marusic.app.ui.openShared
+import com.music.app.appContainer
+import com.music.app.data.PlaylistExport
+import com.music.app.ui.Artwork
+import com.music.app.ui.PlayerConnection
+import com.music.app.ui.SolidPill
+import com.music.app.ui.WebChip
+import com.music.app.ui.theme.Web
+import com.music.app.ui.openAlbum
+import com.music.app.ui.openArtist
+import com.music.app.ui.openPlaylist
+import com.music.app.ui.openShared
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -340,15 +340,15 @@ fun LikedSongsScreen(pc: PlayerConnection, nav: NavHostController) {
                 title = "Liked Songs",
                 subtitle = "Playlist · ${songs.size} songs",
                 onPlay = if (songs.isNotEmpty()) {
-                    { pc.play(songs, 0, com.marusic.app.playback.MediaIds.LIKED) }
+                    { pc.play(songs, 0, com.music.app.playback.MediaIds.LIKED) }
                 } else null,
             )
         }
         itemsIndexed(songs, key = { _, s -> s.id }) { i, song ->
-            com.marusic.app.ui.SongRow(
+            com.music.app.ui.SongRow(
                 song,
                 isCurrent = pc.currentSong?.id == song.id,
-                onClick = { pc.play(songs, i, com.marusic.app.playback.MediaIds.LIKED) },
+                onClick = { pc.play(songs, i, com.music.app.playback.MediaIds.LIKED) },
             )
         }
     }

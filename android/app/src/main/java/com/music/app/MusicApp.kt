@@ -1,18 +1,18 @@
-package com.marusic.app
+package com.music.app
 
 import android.app.Application
 import android.content.Context
-import com.marusic.app.data.ApiClient
-import com.marusic.app.data.MusicRepo
-import com.marusic.app.data.SettingsStore
-import com.marusic.app.playback.JamManager
+import com.music.app.data.ApiClient
+import com.music.app.data.MusicRepo
+import com.music.app.data.SettingsStore
+import com.music.app.playback.JamManager
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 
-class MarusicApp : Application() {
+class MusicApp : Application() {
     lateinit var container: AppContainer
         private set
 
@@ -23,7 +23,7 @@ class MarusicApp : Application() {
 }
 
 val Context.appContainer: AppContainer
-    get() = (applicationContext as MarusicApp).container
+    get() = (applicationContext as MusicApp).container
 
 /**
  * Hand-rolled DI, matching the server's no-framework ethos. Keeps ApiClient's

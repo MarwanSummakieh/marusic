@@ -1,4 +1,4 @@
-package com.marusic.app.data
+package com.music.app.data
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -17,8 +17,11 @@ import java.util.concurrent.TimeUnit
 
 class ApiException(val code: Int, message: String) : IOException(message)
 
+/** `app` values in GET /api/health that identify a Music server (see health()). */
+private val SERVER_APP_IDS = setOf("marusic", "music")
+
 /**
- * Thin OkHttp + kotlinx.serialization client for the marusic API. Auth is a
+ * Thin OkHttp + kotlinx.serialization client for the Music API. Auth is a
  * long-lived device token sent as `Authorization: Bearer` on every request
  * (the server's currentUser middleware checks it before the cookie).
  * [baseUrl]/[bearer] are hot-swapped by AppContainer whenever settings change.
@@ -61,11 +64,15 @@ class ApiClient {
 
     // ---- login flow (pre-token, cookie-based) ----
 
-    /** GET /api/health with no auth — throws unless the URL is a marusic server. */
+    /**
+     * GET /api/health with no auth — throws unless the URL is a Music server.
+     * Servers answer app:"marusic" (the id from before the rename, kept so
+     * older installed clients still accept them); "music" is accepted too.
+     */
     suspend fun health(base: String): HealthResponse {
         val body = execute(Request.Builder().url(base.trimEnd('/') + "/api/health").get().build())
         val health = decode(HealthResponse.serializer(), body)
-        if (!health.ok || health.app != "marusic") throw ApiException(0, "not a marusic server")
+        if (!health.ok || health.app !in SERVER_APP_IDS) throw ApiException(0, "not a Music server")
         return health
     }
 

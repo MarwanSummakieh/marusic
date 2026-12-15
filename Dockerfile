@@ -1,4 +1,4 @@
-# Marusic — Node 22 (built-in SQLite) + the standalone yt-dlp binary.
+# Music — Node 22 (built-in SQLite) + the standalone yt-dlp binary.
 # ffmpeg comes from the ffmpeg-static npm package (linux build inside the image).
 FROM node:22-bookworm-slim
 
@@ -44,6 +44,7 @@ ENV NODE_ENV=production \
 
 # The SQLite database lives here — mount a volume to keep libraries across
 # container upgrades: docker run -v marusic-data:/app/data ...
+# (the volume keeps its pre-rename name so existing libraries are found)
 VOLUME /app/data
 
 EXPOSE 3000

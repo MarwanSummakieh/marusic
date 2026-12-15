@@ -1,4 +1,4 @@
-# Marusic
+# Music
 
 > ## ⚠️ For educational purposes only
 >
@@ -127,7 +127,7 @@ option is a lossless *container* of a lossy source, not CD-quality audio.
 > instance against your own subscription is the clean path.
 
 > Note: SpotiFLAC's own no-account sources route through the author's
-> deliberately-encrypted private proxy; that key isn't reused here. Marusic only
+> deliberately-encrypted private proxy; that key isn't reused here. The app only
 > talks to openly public instances or one you configure.
 
 ## Playing on other devices (TVs, Sonos, Chromecast, AirPlay)
@@ -191,7 +191,7 @@ and TVs, no Apple device needed.
 
 ### Chromecast (Chrome)
 
-Marusic is a Google Cast **sender**: in Chrome (desktop or Android, on
+The app is a Google Cast **sender**: in Chrome (desktop or Android, on
 `localhost` or an HTTPS hostname like the tunnel) the menu's **Chromecast…**
 entry opens Chrome's device picker. Chrome over a bare LAN IP
 (`http://192.168…`) isn't a secure context, so Cast is disabled there — and
@@ -245,8 +245,10 @@ values. Sign in, open the account menu (top
 right) → **Manage users** to invite people; each invite is a one-time link
 where the person sets their own password. There is no open registration.
 
-Data lives in `data/marusic.sqlite` (users, sessions, invites, and each
+Data lives in `data/music.sqlite` (users, sessions, invites, and each
 user's playlists / liked songs / history / saved albums / followed artists).
+An install from before the rename to Music keeps using its existing
+`data/marusic.sqlite` in place, as long as no `data/music.sqlite` exists.
 
 ## Tests
 
@@ -254,7 +256,8 @@ user's playlists / liked songs / history / saved albums / followed artists).
 npm test          # node:test suites in tests/ (no network needed)
 ```
 
-CI runs the same suite on every push (`.github/workflows/ci.yml`).
+CI runs the same suite on every push (`.github/workflows/ci.yml`), and
+builds the Android debug APK on pull requests.
 
 ## Project layout
 
@@ -276,8 +279,12 @@ The image is published to GHCR for `linux/amd64` and `linux/arm64` on every
 ```bash
 docker run -p 3000:3000 \
   -e ADMIN_EMAIL=you@example.com -e ADMIN_PASSWORD=something-strong \
-  -v marusic-data:/app/data ghcr.io/marwansummakieh/marusic:latest
+  -v marusic-data:/app/data ghcr.io/marwansummakieh/music:latest
 ```
+
+The volume keeps the name it had before the app was renamed to Music, so an
+existing library is found. Until existing installs have moved over, every tag
+is also published under the old image name, `ghcr.io/marwansummakieh/marusic`.
 
 | Tag | What it is |
 | --- | --- |
@@ -287,7 +294,7 @@ docker run -p 3000:3000 \
 
 The image bundles the standalone yt-dlp binary; ffmpeg comes from
 `ffmpeg-static`. Production refuses to boot without real admin credentials.
-Building it yourself is still one command — `docker build -t marusic .`.
+Building it yourself is still one command — `docker build -t music .`.
 
 ## NAS + Cloudflare tunnel
 
@@ -296,8 +303,8 @@ is port-forwarded and the app gets HTTPS (which the PWA install needs). The
 NAS needs two files and no source checkout:
 
 ```bash
-curl -O https://raw.githubusercontent.com/MarwanSummakieh/marusic/main/docker-compose.yml
-curl -o .env https://raw.githubusercontent.com/MarwanSummakieh/marusic/main/.env.example
+curl -O https://raw.githubusercontent.com/MarwanSummakieh/music/main/docker-compose.yml
+curl -o .env https://raw.githubusercontent.com/MarwanSummakieh/music/main/.env.example
 # edit .env — ADMIN_EMAIL, ADMIN_PASSWORD, TUNNEL_TOKEN
 docker compose up -d
 ```
@@ -309,18 +316,29 @@ docker compose pull && docker compose up -d
 ```
 
 The library survives it — the SQLite database lives in the `marusic-data`
-volume, not in the container. To have it update itself instead, start the
+volume (named before the rename, and kept), not in the container. To have it update itself instead, start the
 stack with `docker compose --profile autoupdate up -d` and a Watchtower
 container will check GHCR every six hours.
 
-Pin a version by setting `MARUSIC_TAG` in `.env` (`MARUSIC_TAG=1.4`); left
-unset it follows `latest`.
+Pin a version by setting `MUSIC_TAG` in `.env` (`MUSIC_TAG=1.4`; the old
+name `MARUSIC_TAG` still works); left unset it follows `latest`.
 
 The tunnel token goes in `.env` as `TUNNEL_TOKEN` (Cloudflare Zero Trust →
 Networks → Tunnels → your tunnel → the token from the connector command).
 `.env` is gitignored, so the token and admin password stay out of the repo.
 In the tunnel's **Public hostname** settings, point your hostname at
-`http://marusic:3000` — cloudflared reaches the app over the compose network.
+`http://music:3000` — cloudflared reaches the app over the compose network.
+Tunnels set up before the rename point at `http://marusic:3000`; the service
+keeps that name as a network alias, so they need no change.
+
+Moving an install from before the rename to the new `docker-compose.yml`:
+run `docker compose down` with the old file (this keeps the volume), replace
+the file, then `docker compose pull && docker compose up -d`. The service is
+now called `music`, so stopping the old `marusic` container first matters:
+otherwise it keeps running next to the new one on the same database. The new
+image name only gets a `latest` tag from the first `v*` release after the
+rename (older releases exist only under the old name); until then, set
+`MUSIC_TAG=edge` in `.env`, or keep the old file.
 
 The compose file sets `TRUST_PROXY=1`; behind the tunnel every request
 arrives from cloudflared's IP, and without trust-proxy the login rate limiter
@@ -339,7 +357,7 @@ docker compose -f docker-compose.yml -f docker-compose.build.yml up -d --build
 Android Auto renders the app's browse tree — Home (trending, new releases,
 daily mixes),
 Library (playlists, liked, history, albums, artists), Radio — and voice
-works ("play &lt;something&gt; on marusic" hits `/api/search`).
+works ("play &lt;something&gt; on Music" hits `/api/search`).
 
 Auth: the app signs in once with email + password, then exchanges the
 session for a long-lived **device token** (`POST /api/device/token`) sent as
@@ -385,7 +403,7 @@ Notes:
 
 ### Releases
 
-Release builds are signed with `android/keystore/marusic-release.keystore`
+Release builds are signed with a keystore in `android/keystore/`
 (credentials in `android/keystore.properties`; both gitignored — **back the
 keystore up**, installed release builds only update if signed with the same
 key):
@@ -403,8 +421,11 @@ these repo secrets exist:
 
 | Secret | Value |
 | --- | --- |
-| `ANDROID_KEYSTORE_BASE64` | `base64 -w0 android/keystore/marusic-release.keystore` |
+| `ANDROID_KEYSTORE_BASE64` | `base64 -w0 android/keystore/<your>.keystore` |
 | `ANDROID_KEYSTORE_PASSWORD` | `storePassword` from `android/keystore.properties` |
+
+The key alias inside that keystore is `marusic`, from before the rename; build.yml
+writes it into `keystore.properties` and it has to keep matching the keystore.
 
 ## Content-type visual language
 
@@ -429,7 +450,7 @@ than a generic note, so a missing image still tells you what the thing is.
 
 ## How it maps to youtube-music-cli
 
-| CLI (MusicService)            | Marusic equivalent                          |
+| CLI (MusicService)            | Equivalent here                             |
 | ----------------------------- | ------------------------------------------- |
 | `search` (songs/albums)       | `GET /api/search?q=` (also artists + playlists) |
 | `getReleaseTracks` / album    | `GET /api/album/:browseId`, `GET /api/playlist/:browseId` |
@@ -450,7 +471,7 @@ Intended for personal use.
 
 **This software is provided for educational and research purposes only.**
 
-- **No affiliation.** Marusic is not affiliated with, authorised by, endorsed
+- **No affiliation.** This project is not affiliated with, authorised by, endorsed
   by, or in any way officially connected to YouTube, YouTube Music, Google LLC,
   Spotify, Tidal, Qobuz, Sonos, Apple, or any other company or service
   referenced in this repository. All product names, logos, trademarks and
