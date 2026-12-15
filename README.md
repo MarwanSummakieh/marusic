@@ -66,6 +66,17 @@ Range support so seeking works.
   jam. Jams are in-memory and ephemeral — a server restart ends them.
 - **Made for you** — daily mixes built from your listening history via
   YT Music's automix
+- **Home you arrange** — shelves (Shortcuts, Speed dial, Quick picks, Made for
+  you, Jump back in, Trending, Radio stations) can be pinned, hidden or
+  dragged into a new order, and the layout is saved
+- **Speed dial** — a grid of your most-played tracks; tapping one plays it
+  and starts a radio built from it
+- **Quick picks** — recommendations from `lib/reco.js`: candidates from automix,
+  co-listening across the instance's members and trending, ranked by how long
+  you listen (skips count against, likes for, hidden tracks are left out),
+  at most two per artist, with a few discovery slots
+- **Takeout import** — `scripts/import-takeout.js` loads a Google Takeout
+  watch history and music library into one account (dry run unless `--commit`)
 - **Radio**: moods & genres as endless stations — first batch from the genre's
   featured playlists, refilled with YT Music's automix "up next". Stations paint
   instantly on their YT Music genre colour, then swap in real cover art fetched
@@ -271,7 +282,7 @@ docker run -p 3000:3000 \
 | Tag | What it is |
 | --- | --- |
 | `latest` | the newest `v*` release — the default |
-| `1.4.2`, `1.4` | that release, pinned |
+| `1.4.0`, `1.4` | that release, pinned |
 | `edge` (or `main`) | the tip of `main`, built on every push |
 
 The image bundles the standalone yt-dlp binary; ffmpeg comes from
@@ -325,7 +336,8 @@ docker compose -f docker-compose.yml -f docker-compose.build.yml up -d --build
 
 `android/` is a native Kotlin app (Compose phone UI + Media3
 `MediaLibraryService`) that plays through the same server. In the car,
-Android Auto renders the app's browse tree — Home (trending, daily mixes),
+Android Auto renders the app's browse tree — Home (trending, new releases,
+daily mixes),
 Library (playlists, liked, history, albums, artists), Radio — and voice
 works ("play &lt;something&gt; on marusic" hits `/api/search`).
 
