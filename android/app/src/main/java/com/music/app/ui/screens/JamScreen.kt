@@ -1,4 +1,4 @@
-package com.marusic.app.ui.screens
+package com.music.app.ui.screens
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -62,14 +62,14 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
-import com.marusic.app.appContainer
-import com.marusic.app.data.JamPeek
-import com.marusic.app.data.JamSnapshot
-import com.marusic.app.playback.JamManager
-import com.marusic.app.ui.Artwork
-import com.marusic.app.ui.PlayerConnection
-import com.marusic.app.ui.ScreenTitle
-import com.marusic.app.ui.SectionTitle
+import com.music.app.appContainer
+import com.music.app.data.JamPeek
+import com.music.app.data.JamSnapshot
+import com.music.app.playback.JamManager
+import com.music.app.ui.Artwork
+import com.music.app.ui.PlayerConnection
+import com.music.app.ui.ScreenTitle
+import com.music.app.ui.SectionTitle
 import kotlinx.coroutines.launch
 
 /**

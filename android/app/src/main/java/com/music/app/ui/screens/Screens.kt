@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
 
-package com.marusic.app.ui.screens
+package com.music.app.ui.screens
 
 import android.app.DownloadManager
 import android.content.Context
@@ -109,29 +109,29 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.media3.common.Player
 import androidx.navigation.NavHostController
-import com.marusic.app.appContainer
-import com.marusic.app.data.AlbumRef
-import com.marusic.app.data.ArtistRef
-import com.marusic.app.data.PlaylistExport
-import com.marusic.app.data.Song
-import com.marusic.app.playback.MediaIds
-import com.marusic.app.ui.AddToPlaylistDialog
-import com.marusic.app.ui.Artwork
-import com.marusic.app.ui.Load
-import com.marusic.app.ui.LoadContent
-import com.marusic.app.ui.MediaCard
-import com.marusic.app.ui.PlayerConnection
-import com.marusic.app.ui.ScreenTitle
-import com.marusic.app.ui.SectionTitle
-import com.marusic.app.ui.SongMenu
-import com.marusic.app.ui.SongRow
-import com.marusic.app.ui.formatTimeMs
-import com.marusic.app.ui.openAlbum
-import com.marusic.app.ui.openArtist
-import com.marusic.app.ui.openPlaylist
-import com.marusic.app.ui.openPublicPlaylist
-import com.marusic.app.ui.openShared
-import com.marusic.app.ui.rememberLoad
+import com.music.app.appContainer
+import com.music.app.data.AlbumRef
+import com.music.app.data.ArtistRef
+import com.music.app.data.PlaylistExport
+import com.music.app.data.Song
+import com.music.app.playback.MediaIds
+import com.music.app.ui.AddToPlaylistDialog
+import com.music.app.ui.Artwork
+import com.music.app.ui.Load
+import com.music.app.ui.LoadContent
+import com.music.app.ui.MediaCard
+import com.music.app.ui.PlayerConnection
+import com.music.app.ui.ScreenTitle
+import com.music.app.ui.SectionTitle
+import com.music.app.ui.SongMenu
+import com.music.app.ui.SongRow
+import com.music.app.ui.formatTimeMs
+import com.music.app.ui.openAlbum
+import com.music.app.ui.openArtist
+import com.music.app.ui.openPlaylist
+import com.music.app.ui.openPublicPlaylist
+import com.music.app.ui.openShared
+import com.music.app.ui.rememberLoad
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
@@ -164,7 +164,7 @@ fun LoginScreen() {
         verticalArrangement = Arrangement.Center,
     ) {
         Text(
-            "marusic",
+            "Music",
             style = MaterialTheme.typography.displaySmall,
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.primary,
@@ -480,12 +480,12 @@ fun PlaylistScreen(pc: PlayerConnection, nav: NavHostController, playlistId: Lon
                         IconButton(onClick = { menu = true }) { Icon(Icons.Rounded.MoreVert, "More") }
                         DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                             DropdownMenuItem(text = { Text("Share") }, onClick = { menu = false; showShare = true })
-                            DropdownMenuItem(text = { Text("Export (.marusic.json)") }, onClick = {
+                            DropdownMenuItem(text = { Text("Export (.music.json)") }, onClick = {
                                 menu = false
                                 scope.launch {
                                     runCatching {
                                         pendingExport = container.repo.exportPlaylistJson(playlistId)
-                                        exportLauncher.launch("${playlist.name}.marusic.json")
+                                        exportLauncher.launch("${playlist.name}.music.json")
                                     }
                                 }
                             })

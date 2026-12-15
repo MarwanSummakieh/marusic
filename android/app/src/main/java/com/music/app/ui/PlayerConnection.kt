@@ -1,4 +1,4 @@
-package com.marusic.app.ui
+package com.music.app.ui
 
 import android.content.ComponentName
 import android.content.Context
@@ -13,12 +13,12 @@ import androidx.media3.common.Player
 import androidx.media3.session.MediaController
 import androidx.media3.session.SessionToken
 import com.google.common.util.concurrent.ListenableFuture
-import com.marusic.app.appContainer
-import com.marusic.app.data.JamSnapshot
-import com.marusic.app.data.Song
-import com.marusic.app.playback.MediaIds
-import com.marusic.app.playback.PlaybackService
-import com.marusic.app.playback.songItem
+import com.music.app.appContainer
+import com.music.app.data.JamSnapshot
+import com.music.app.data.Song
+import com.music.app.playback.MediaIds
+import com.music.app.playback.PlaybackService
+import com.music.app.playback.songItem
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob

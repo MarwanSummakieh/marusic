@@ -1,11 +1,11 @@
-package com.marusic.app.playback
+package com.music.app.playback
 
 import android.net.Uri
 import android.os.Bundle
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
-import com.marusic.app.AppContainer
-import com.marusic.app.data.Song
+import com.music.app.AppContainer
+import com.music.app.data.Song
 
 /**
  * Media id scheme shared by the browse tree, the phone UI, and queue
@@ -63,7 +63,7 @@ class MediaTree(private val container: AppContainer) {
     // last search kept so onSearch + onGetSearchResult don't fetch twice
     @Volatile private var lastSearch: Pair<String, List<MediaItem>>? = null
 
-    fun rootItem(): MediaItem = folder(MediaIds.ROOT, "marusic")
+    fun rootItem(): MediaItem = folder(MediaIds.ROOT, "Music")
 
     suspend fun children(parentId: String): List<MediaItem>? = when {
         parentId == MediaIds.ROOT -> listOf(

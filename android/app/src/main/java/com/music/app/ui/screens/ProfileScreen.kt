@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
 
-package com.marusic.app.ui.screens
+package com.music.app.ui.screens
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -63,15 +63,15 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
-import com.marusic.app.appContainer
-import com.marusic.app.data.AdminUser
-import com.marusic.app.playback.MediaIds
-import com.marusic.app.ui.Load
-import com.marusic.app.ui.PlayerConnection
-import com.marusic.app.ui.SolidPill
-import com.marusic.app.ui.SongRow
-import com.marusic.app.ui.rememberLoad
-import com.marusic.app.ui.theme.Web
+import com.music.app.appContainer
+import com.music.app.data.AdminUser
+import com.music.app.playback.MediaIds
+import com.music.app.ui.Load
+import com.music.app.ui.PlayerConnection
+import com.music.app.ui.SolidPill
+import com.music.app.ui.SongRow
+import com.music.app.ui.rememberLoad
+import com.music.app.ui.theme.Web
 import kotlinx.coroutines.launch
 
 private val PROFILE_TABS = listOf(
@@ -345,7 +345,7 @@ private fun MembersPanel(isAdmin: Boolean, onMessage: (String) -> Unit) {
 
     val load = rememberLoad(tick, isAdmin) {
         if (isAdmin) container.repo.adminUsers()
-        else com.marusic.app.data.AdminUsersResponse(users = container.repo.members())
+        else com.music.app.data.AdminUsersResponse(users = container.repo.members())
     }
 
     Column(Modifier.fillMaxWidth()) {

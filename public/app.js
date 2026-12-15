@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Marusic — Spotify-style player on top of music-cli's JioSaavn backend
+   Music — Spotify-style player on top of music-cli's JioSaavn backend
    ========================================================================== */
 "use strict";
 
@@ -832,7 +832,7 @@ function updateNowPlaying() {
   like.innerHTML = on ? I.heartFill : I.heart;
   like.classList.toggle("on", on);
   $("#btn-download").classList.remove("hidden");
-  document.title = `${s.title} · ${s.artist} — Marusic`;
+  document.title = `${s.title} · ${s.artist} — Music`;
 
   // mirror into the full-screen Now Playing sheet
   const img2 = $("#np2-image");
@@ -3833,7 +3833,7 @@ async function importFromFile(file) {
     const data = JSON.parse(await file.text());
     const songs = Array.isArray(data) ? data : data.songs;
     if (!Array.isArray(songs) || !songs.length) throw new Error("No songs found in that file");
-    const name = data.name || file.name.replace(/\.marusic\.json$|\.json$/i, "");
+    const name = data.name || file.name.replace(/\.(music|marusic)\.json$|\.json$/i, "");
     const p = await api.importPlaylist(name, songs);
     state.library.playlists.push(p);
     renderSidebar();
@@ -4257,7 +4257,7 @@ function renderHome() {
     ${cold ? `
       <div class="hero">
         ${I.note}
-        <h2>Welcome to Marusic</h2>
+        <h2>Welcome to Music</h2>
         <p>Your personal streaming player, powered by the music-cli backend.
         Type in the search field to find your first song, pick a genre under
         <a href="#/browse" style="color:var(--accent);font-weight:700">Browse</a>,
@@ -5432,7 +5432,7 @@ function renderPlaylist(id) {
            <button class="popover-item" data-share="revoke">${I.close}<span>Revoke share link</span></button>`
         : `<button class="popover-item" data-share="create">${I.share}<span>Create share link</span></button>`;
       popover.innerHTML = `<div class="popover-title">Share “${esc(p.name)}”</div>${shareItems}
-        <div class="popover-note">Anyone signed in to this Marusic can open the link and save a copy.</div>`;
+        <div class="popover-note">Anyone signed in here can open the link and save a copy.</div>`;
       popover.classList.remove("hidden");
       positionPopover(e.clientX, e.clientY);
       popover.onclick = async (ev) => {
@@ -6359,7 +6359,7 @@ async function loadMembers() {
   el.innerHTML = `
     <h2>Members${admin ? ` <button class="btn-solid" id="mem-invite">Invite someone</button>` : ""}</h2>
     <div class="friend-list">${rows}</div>
-    ${admin ? "" : `<p class="pc-note">Marusic is invite-only. Ask an admin to invite someone new.</p>`}
+    ${admin ? "" : `<p class="pc-note">This server is invite-only. Ask an admin to invite someone new.</p>`}
     ${invites}`;
 
   const inviteBtn = $("#mem-invite");

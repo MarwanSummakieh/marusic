@@ -1,4 +1,4 @@
-package com.marusic.app.ui
+package com.music.app.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -37,7 +37,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.marusic.app.ui.theme.Web
+import com.music.app.ui.theme.Web
 
 /**
  * The web app's content-type visual language (public/styles.css "Content-type

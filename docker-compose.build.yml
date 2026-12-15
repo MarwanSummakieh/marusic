@@ -7,9 +7,9 @@
 # not published anywhere. The tag is local-only and never pushed, so it cannot
 # collide with anything in GHCR.
 services:
-  marusic:
+  music:
     build: .
-    image: marusic:local
+    image: music:local
     # A local build has no upstream to be newer than it.
     labels:
       com.centurylinklabs.watchtower.enable: "false"

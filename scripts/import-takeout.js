@@ -1,12 +1,13 @@
 // One-off: import a Takeout HTML watch-history + music library CSV into
-// Marusic for one user. Dry-run by default; pass --commit to write.
+// Music for one user. Dry-run by default; pass --commit to write.
 //
 // Local mode (writes the SQLite file directly, run from the repo root):
 //   node --experimental-sqlite import-takeout-html.js <takeoutDir> <email> [--commit]
 //
 // Remote mode (talks to a running instance over its API — use this for the
 // NAS; the instance must run a build with /api/import/youtube):
-//   set MARUSIC_PASSWORD=...   (your login password, via env — not argv)
+//   set MUSIC_PASSWORD=...     (your login password, via env — not argv;
+//                              MARUSIC_PASSWORD, the old name, still works)
 //   node import-takeout-html.js <takeoutDir> <email> --server https://your-host [--commit]
 import fs from "node:fs";
 import path from "node:path";
@@ -101,7 +102,7 @@ const librarySongs = libRows
   }));
 
 /* ---------------- report ---------------- */
-console.log(`target:        ${server || "local SQLite (data/marusic.sqlite)"}`);
+console.log(`target:        ${server || "local SQLite (data/, or DB_PATH)"}`);
 console.log(`history rows:  ${musicPlays} music plays / ${videoPlays} regular videos skipped / ${undated} undated`);
 console.log(`unique songs:  ${byId.size} → importing top ${songs.length}`);
 console.log(`library CSV:   ${librarySongs.length} songs → liked`);
@@ -111,8 +112,8 @@ for (const s of songs.slice(0, 10))
 
 /* ---------------- write: remote (API) or local (SQLite) ---------------- */
 if (server) {
-  const password = process.env.MARUSIC_PASSWORD;
-  if (!password) { console.error("\nset MARUSIC_PASSWORD for remote mode"); process.exit(1); }
+  const password = process.env.MUSIC_PASSWORD || process.env.MARUSIC_PASSWORD;
+  if (!password) { console.error("\nset MUSIC_PASSWORD for remote mode"); process.exit(1); }
 
   const login = await fetch(`${server}/api/login`, {
     method: "POST",

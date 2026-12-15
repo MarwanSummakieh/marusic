@@ -16,10 +16,13 @@ val keystoreProps = Properties().apply {
 }
 
 android {
-    namespace = "com.marusic.app"
+    namespace = "com.music.app"
     compileSdk = 36
 
     defaultConfig {
+        // Deliberately not com.music.app: the id is what Android matches an
+        // update against, so changing it would install a second, separate app
+        // instead of updating the one people already have (with its settings).
         applicationId = "com.marusic.app"
         minSdk = 26
         targetSdk = 36

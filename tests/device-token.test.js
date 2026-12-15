@@ -7,7 +7,7 @@ import os from "node:os";
 import path from "node:path";
 
 process.env.DB_PATH = path.join(
-  fs.mkdtempSync(path.join(os.tmpdir(), "marusic-test-")),
+  fs.mkdtempSync(path.join(os.tmpdir(), "music-test-")),
   "test.sqlite"
 );
 const db = await import("../lib/db.js");

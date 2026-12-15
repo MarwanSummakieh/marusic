@@ -1,4 +1,4 @@
-package com.marusic.app.data
+package com.music.app.data
 
 import android.content.Context
 import androidx.datastore.preferences.core.Preferences

@@ -1,6 +1,6 @@
 {
-  "name": "Marusic",
-  "short_name": "Marusic",
+  "name": "Music",
+  "short_name": "Music",
   "description": "Your personal music streaming player",
   "start_url": "/",
   "display": "standalone",

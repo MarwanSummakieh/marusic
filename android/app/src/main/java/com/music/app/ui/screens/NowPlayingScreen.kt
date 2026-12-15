@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
 
-package com.marusic.app.ui.screens
+package com.music.app.ui.screens
 
 import android.app.DownloadManager
 import android.content.Context
@@ -78,16 +78,16 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.media3.common.Player
 import androidx.navigation.NavHostController
-import com.marusic.app.appContainer
-import com.marusic.app.data.Song
-import com.marusic.app.ui.Artwork
-import com.marusic.app.ui.Load
-import com.marusic.app.ui.PlayerConnection
-import com.marusic.app.ui.formatTimeMs
-import com.marusic.app.ui.gradientFor
-import com.marusic.app.ui.openArtist
-import com.marusic.app.ui.rememberLoad
-import com.marusic.app.ui.theme.Web
+import com.music.app.appContainer
+import com.music.app.data.Song
+import com.music.app.ui.Artwork
+import com.music.app.ui.Load
+import com.music.app.ui.PlayerConnection
+import com.music.app.ui.formatTimeMs
+import com.music.app.ui.gradientFor
+import com.music.app.ui.openArtist
+import com.music.app.ui.rememberLoad
+import com.music.app.ui.theme.Web
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
@@ -430,6 +430,8 @@ internal fun DownloadSheet(song: Song, onDismiss: () -> Unit) {
             .addRequestHeader("Authorization", "Bearer ${container.api.bearer}")
             .setTitle(fileName)
             .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
+            // Folder name from before the rename, kept so new downloads land
+            // next to earlier ones (and not in a confusing Music/Music/).
             .setDestinationInExternalPublicDir(Environment.DIRECTORY_MUSIC, "marusic/$fileName")
         dm.enqueue(request)
         queuedNote = "Download started: $fileName"

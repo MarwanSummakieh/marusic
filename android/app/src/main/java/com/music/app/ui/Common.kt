@@ -1,4 +1,4 @@
-package com.marusic.app.ui
+package com.music.app.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -57,8 +57,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
-import com.marusic.app.appContainer
-import com.marusic.app.data.Song
+import com.music.app.appContainer
+import com.music.app.data.Song
 import kotlinx.coroutines.launch
 
 // ---- async content loading ----

@@ -1,5 +1,5 @@
 {
-  "name": "marusic",
+  "name": "music",
   "version": "1.2.0",
   "description": "Spotify-style web player for YouTube Music (youtubei.js + yt-dlp), ported from involvex/youtube-music-cli",
   "type": "module",
